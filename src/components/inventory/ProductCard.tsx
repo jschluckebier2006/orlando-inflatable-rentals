@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Check, Phone } from "lucide-react";
@@ -37,7 +38,7 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
       className="overflow-hidden card-hover cursor-pointer group transition-all duration-300 hover:shadow-xl flex flex-col h-full"
       onClick={onClick}
     >
-      <div className="aspect-square overflow-hidden relative bg-muted/30">
+      <Link to={`/rentals/${product.slug}`} className="block aspect-square overflow-hidden relative bg-muted/30" aria-label={`View ${product.name}`}>
         <img 
           src={product.image} 
           alt={product.name} 
@@ -45,12 +46,14 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
           height={600}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" 
+          className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" 
         />
-      </div>
+      </Link>
       <CardContent className="p-4 flex flex-col flex-1">
         <h3 className="font-display font-semibold text-foreground text-lg leading-tight group-hover:text-primary transition-colors">
-          {product.name}
+          <Link to={`/rentals/${product.slug}`} className="hover:underline underline-offset-2">
+            {product.name}
+          </Link>
         </h3>
         {product.size && (
           <p className="text-sm text-muted-foreground mt-1">{product.size}</p>

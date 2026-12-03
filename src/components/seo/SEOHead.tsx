@@ -33,7 +33,7 @@ export function SEOHead({
   
   // Default OG image - use a real image from assets
   const defaultOgImage = "/og-image.jpg";
-  const ogImageUrl = ogImage ? `${baseUrl}${ogImage}` : `${baseUrl}${defaultOgImage}`;
+  const ogImageUrl = ogImage ? (/^https?:\/\//.test(ogImage) ? ogImage : `${baseUrl}${ogImage}`) : `${baseUrl}${defaultOgImage}`;
 
   return (
     <Helmet>

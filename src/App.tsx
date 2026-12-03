@@ -19,6 +19,7 @@ import { installCallTextTapTracking } from "./lib/analytics";
 
 // Lazy-load every other route so each page only ships its own JS
 const Rentals = lazy(() => import("./pages/Rentals"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const DeliveryArea = lazy(() => import("./pages/DeliveryArea"));
 const Events = lazy(() => import("./pages/Events"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -119,6 +120,7 @@ const App = () => {
               <Route path="/" element={<Index />} />
               <Route path="/water-slide-and-bounce-house-rentals-orlando" element={<Index />} />
               <Route path="/rentals" element={<Rentals />} />
+              <Route path="/rentals/:slug" element={<ProductDetail />} />
               <Route path="/delivery-area" element={<DeliveryArea />} />
               <Route path="/events" element={<Events />} />
               <Route path="/contact" element={<Contact />} />

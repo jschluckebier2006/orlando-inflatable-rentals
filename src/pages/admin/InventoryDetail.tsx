@@ -1,3 +1,5 @@
+import { refreshInventory } from "@/lib/inventory";
+import { parseHighlights } from "@/lib/productSeo";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -24,6 +26,7 @@ interface Item {
   age_range: string | null; stock_count: number; active: boolean; sort_order: number;
   primary_image_url: string | null; legacy_image: string | null;
   bookable_online: boolean; specs: Spec[];
+  features?: string[] | null;
 }
 interface Img { id: string; url: string; storage_path: string | null; is_primary: boolean; sort_order: number; }
 interface Blackout { id: string; start_date: string; end_date: string; reason: string | null; }
@@ -38,6 +41,7 @@ export default function InventoryDetail() {
   const [item, setItem] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [highlightsText, setHighlightsText] = useState("");
   const [images, setImages] = useState<Img[]>([]);
   const [blackouts, setBlackouts] = useState<Blackout[]>([]);
   const [maint, setMaint] = useState<Maint[]>([]);
@@ -59,6 +63,7 @@ export default function InventoryDetail() {
       (supabase.from("booking_items") as any).select("booking_id, bookings:booking_id(id,event_date,event_end_date,customer_name,status)").eq("product_id", id).limit(50),
     ]);
     const raw = it.data as any;
+    setHighlightsText(Array.isArray(raw?.features) ? raw.features.join("\n") : "");
     setItem(raw ? ({ ...raw, bookable_online: raw.bookable_online !== false, specs: Array.isArray(raw.specs) ? raw.specs : [] } as Item) : null);
     setImages((im.data ?? []) as Img[]);
     setBlackouts((bl.data ?? []) as Blackout[]);
@@ -76,9 +81,10 @@ export default function InventoryDetail() {
       toast({ title: "Name, slug and category are required", variant: "destructive" }); return;
     }
     setSaving(true);
+    const features = parseHighlights(highlightsText);
     if (isNew) {
       const newId = item.slug.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
-      const { error } = await (supabase.from("inventory_items") as any).insert({ ...item, id: newId });
+      const { error } = await (supabase.from("inventory_items") as any).insert({ ...item, features, id: newId });
       setSaving(false);
       if (error) { toast({ title: "Create failed", description: error.message, variant: "destructive" }); return; }
       toast({ title: "Item created" });
@@ -86,10 +92,11 @@ export default function InventoryDetail() {
       return;
     }
     const { id: _id, ...rest } = item;
-    const { error } = await (supabase.from("inventory_items") as any).update(rest).eq("id", id);
+    const { error } = await (supabase.from("inventory_items") as any).update({ ...rest, features }).eq("id", id);
     setSaving(false);
     if (error) { toast({ title: "Save failed", description: error.message, variant: "destructive" }); return; }
     toast({ title: "Saved" });
+    refreshInventory();
   }
 
   async function uploadImage(file: File) {
@@ -185,7 +192,8 @@ export default function InventoryDetail() {
               <div><Label>Dimensions</Label><Input value={item.dimensions ?? ""} onChange={(e)=>patch({dimensions: e.target.value})}/></div>
               <div><Label>Capacity</Label><Input value={item.capacity ?? ""} onChange={(e)=>patch({capacity: e.target.value})}/></div>
               <div className="md:col-span-2"><Label>Age range</Label><Input value={item.age_range ?? ""} onChange={(e)=>patch({age_range: e.target.value})}/></div>
-              <div className="md:col-span-2"><Label>Description</Label><Textarea rows={4} value={item.description ?? ""} onChange={(e)=>patch({description: e.target.value})}/></div>
+              <div className="md:col-span-2"><Label>Description</Label><Textarea rows={5} placeholder="A few sentences renters will read on the product page" value={item.description ?? ""} onChange={(e)=>patch({description: e.target.value})}/></div>
+              <div className="md:col-span-2"><Label>Highlights (shown as bullet points on the product page)</Label><Textarea rows={5} placeholder={"One highlight per line"} value={highlightsText} onChange={(e)=>setHighlightsText(e.target.value)}/></div>
               <div className="md:col-span-2 flex items-center gap-2"><Switch checked={item.active} onCheckedChange={(v)=>patch({active: v})}/><Label>Visible on site</Label></div>
               <div className="md:col-span-2 flex items-center gap-2"><Switch checked={item.bookable_online} onCheckedChange={(v)=>patch({bookable_online: v})}/><Label>Bookable online (off = phone reservations only)</Label></div>
               <div className="md:col-span-2 space-y-2">

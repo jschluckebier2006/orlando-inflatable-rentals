@@ -1,9 +1,7 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { type Product } from "@/lib/inventory";
-import { ProductDetailModal } from "@/components/product/ProductDetailModal";
 
 interface RowLink {
   label: string;
@@ -29,7 +27,6 @@ function cardLabel(name: string) {
 
 export function CategoryCard({ title, products, categoryLink, links, maxItems = 8 }: CategoryCardProps) {
   const displayProducts = products.slice(0, maxItems);
-  const [selected, setSelected] = useState<Product | null>(null);
   const endLinks = links && links.length > 0 ? links : [{ label: "View all", to: categoryLink }];
 
   if (displayProducts.length === 0) return null;
@@ -55,10 +52,9 @@ export function CategoryCard({ title, products, categoryLink, links, maxItems = 
           {displayProducts.map((item) => {
             const { short, wetDry } = cardLabel(item.name);
             return (
-              <button
+              <Link
                 key={item.id}
-                type="button"
-                onClick={() => setSelected(item)}
+                to={`/rentals/${item.slug}`}
                 className="group flex-shrink-0 w-32 text-left"
                 aria-label={`View ${item.name}`}
               >
@@ -71,7 +67,7 @@ export function CategoryCard({ title, products, categoryLink, links, maxItems = 
                       height={200}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
                     {wetDry && (
                       <span className="absolute top-1 left-1 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-sm">
@@ -89,7 +85,7 @@ export function CategoryCard({ title, products, categoryLink, links, maxItems = 
                     </p>
                   </CardContent>
                 </Card>
-              </button>
+              </Link>
             );
           })}
 
@@ -109,13 +105,6 @@ export function CategoryCard({ title, products, categoryLink, links, maxItems = 
           </div>
         </div>
       </div>
-      <ProductDetailModal
-        product={selected}
-        open={selected !== null}
-        onOpenChange={(o) => {
-          if (!o) setSelected(null);
-        }}
-      />
     </div>
   );
 }
