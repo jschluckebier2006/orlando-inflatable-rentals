@@ -10,6 +10,27 @@ import { RefreshCw, ExternalLink, ImageOff, AlertTriangle } from "lucide-react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { legacyAssetFilenames } from "@/lib/inventory";
 import { logAudit, newBatchId } from "@/lib/adminAuditLog";
+import { optimizeImage, formatImageBytes, isImageOptimizationCandidate } from "@/lib/imageOptimize";
+
+type OptimizePhoto = { id: string; item_id: string; url: string; storage_path: string; is_primary: boolean; bytes: number; type: string };
+
+async function downloadPhoto(url: string): Promise<Blob> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Photo download failed (${response.status})`);
+  return response.blob();
+}
+
+async function photoInfo(url: string, path: string): Promise<{ bytes: number; type: string }> {
+  try {
+    const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(30_000) });
+    const bytes = Number(response.headers.get("content-length"));
+    if (response.ok && Number.isFinite(bytes) && bytes > 0) {
+      return { bytes, type: response.headers.get("content-type") || (path.toLowerCase().endsWith(".webp") ? "image/webp" : "") };
+    }
+  } catch { /* Some storage hosts do not support HEAD; measure the actual download. */ }
+  const blob = await downloadPhoto(url);
+  return { bytes: blob.size, type: blob.type || (path.toLowerCase().endsWith(".webp") ? "image/webp" : "") };
+}
 
 type Status = "healthy" | "no_gallery" | "stale_primary" | "legacy_fallback" | "broken";
 
@@ -325,6 +346,120 @@ export default function InventoryImageHealth() {
   const staleCandidates = useMemo(() => scope.filter((r) => r.status === "stale_primary"), [scope]);
 
   const [bulkRunning, setBulkRunning] = useState(false);
+  const [optimizeScanning, setOptimizeScanning] = useState(false);
+  const [optimizeDialog, setOptimizeDialog] = useState(false);
+  const [optimizeCandidates, setOptimizeCandidates] = useState<OptimizePhoto[]>([]);
+  const [optimizeScanSkipped, setOptimizeScanSkipped] = useState(0);
+  const [optimizeProgress, setOptimizeProgress] = useState<{ done: number; total: number } | null>(null);
+
+  async function prepareOptimization() {
+    setOptimizeScanning(true);
+    setOptimizeProgress(null);
+    const candidates: OptimizePhoto[] = [];
+    let unreadable = 0;
+    const itemIds = new Set(scope.map((r) => r.id));
+    try {
+      for (let from = 0; ; from += IMG_PAGE) {
+        const { data, error } = await (supabase.from("inventory_images") as any)
+          .select("id,item_id,url,storage_path,is_primary").not("storage_path", "is", null)
+          .order("id").range(from, from + IMG_PAGE - 1);
+        if (error) throw error;
+        const page = (data ?? []) as Omit<OptimizePhoto, "bytes" | "type">[];
+        for (const photo of page) {
+          if (!photo.storage_path || !itemIds.has(photo.item_id)) continue;
+          try {
+            const info = await photoInfo(photo.url, photo.storage_path);
+            if (isImageOptimizationCandidate(photo.storage_path, info.type, info.bytes)) candidates.push({ ...photo, ...info });
+          } catch { unreadable++; }
+        }
+        if (page.length < IMG_PAGE) break;
+      }
+      setOptimizeCandidates(candidates);
+      setOptimizeScanSkipped(unreadable);
+      setOptimizeDialog(true);
+    } catch (error) {
+      toast({ title: "Photo check failed", description: error instanceof Error ? error.message : "Please retry.", variant: "destructive" });
+    } finally {
+      setOptimizeScanning(false);
+    }
+  }
+
+  async function bulkOptimize() {
+    if (bulkRunning || !optimizeCandidates.length) return;
+    setBulkRunning(true);
+    const batch_id = newBatchId();
+    let optimizedCount = 0;
+    let skipped = optimizeScanSkipped;
+    let beforeBytes = optimizeCandidates.reduce((sum, photo) => sum + photo.bytes, 0);
+    let afterBytes = beforeBytes;
+    setOptimizeProgress({ done: 0, total: optimizeCandidates.length });
+    try {
+      for (const [index, photo] of optimizeCandidates.entries()) {
+        let primaryChanged = false;
+        let newUrl = "";
+        try {
+          const blob = await downloadPhoto(photo.url);
+          const filename = photo.storage_path.split("/").pop() || "image";
+          const original = new File([blob], filename, { type: blob.type || photo.type });
+          beforeBytes += original.size - photo.bytes;
+          afterBytes += original.size - photo.bytes;
+          const optimized = await optimizeImage(original);
+          if (optimized === original || optimized.type !== "image/webp" || optimized.size >= original.size) {
+            skipped++;
+            continue;
+          }
+          // Preserve the original item's folder, and never overwrite or delete old files.
+          const slash = photo.storage_path.lastIndexOf("/");
+          const folder = slash >= 0 ? photo.storage_path.slice(0, slash) : photo.item_id;
+          const path = `${folder}/${Date.now()}-${newBatchId()}-${optimized.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+          const { error: uploadError } = await supabase.storage.from("inventory-images").upload(path, optimized, {
+            contentType: optimized.type, cacheControl: "31536000",
+          });
+          if (uploadError) throw uploadError;
+          newUrl = supabase.storage.from("inventory-images").getPublicUrl(path).data.publicUrl;
+          // Compensate the primary update if the gallery update fails; no schema changes needed.
+          if (photo.is_primary) {
+            const { data, error } = await (supabase.from("inventory_items") as any)
+              .update({ primary_image_url: newUrl }).eq("id", photo.item_id).eq("primary_image_url", photo.url).select("id");
+            if (error) throw error;
+            primaryChanged = !!data?.length;
+          }
+          const { data, error: rowError } = await (supabase.from("inventory_images") as any)
+            .update({ url: newUrl, storage_path: path }).eq("id", photo.id).eq("url", photo.url)
+            .eq("storage_path", photo.storage_path).eq("is_primary", photo.is_primary).select("id");
+          if (rowError || !data?.length) throw rowError || new Error("Photo changed since the check; skipped");
+          optimizedCount++;
+          afterBytes -= original.size - optimized.size;
+          await logAudit({
+            entity_type: "inventory_image", entity_id: photo.id, action: "image.optimize",
+            summary: `Optimized photo for ${photo.item_id}`,
+            before: { url: photo.url, storage_path: photo.storage_path, bytes: original.size },
+            after: { url: newUrl, storage_path: path, bytes: optimized.size },
+            metadata: { source: "bulk", batch_id, item_id: photo.item_id, batch_size: optimizeCandidates.length },
+          });
+        } catch (error) {
+          if (primaryChanged) {
+            const { error: rollbackError } = await (supabase.from("inventory_items") as any)
+              .update({ primary_image_url: photo.url }).eq("id", photo.item_id).eq("primary_image_url", newUrl);
+            if (rollbackError) {
+              toast({ title: "Primary photo restore failed", description: `Check ${photo.item_id} before retrying.`, variant: "destructive" });
+            }
+          }
+          console.warn("[ImageHealth] photo optimization skipped", photo.id, error);
+          skipped++;
+        } finally {
+          setOptimizeProgress({ done: index + 1, total: optimizeCandidates.length });
+        }
+      }
+    } finally {
+      toast({
+        title: `Optimized ${optimizedCount} photos · skipped ${skipped}`,
+        description: `${(beforeBytes / 1_000_000).toFixed(2)} MB before → ${(afterBytes / 1_000_000).toFixed(2)} MB after${optimizeScanSkipped ? "; unreadable photos excluded from size totals" : ""}.`,
+      });
+      await fullRescan();
+      setBulkRunning(false);
+    }
+  }
 
   async function bulkPromote() {
     if (promoteCandidates.length === 0) return;
@@ -434,17 +569,37 @@ export default function InventoryImageHealth() {
         </div>
       </Card>
 
-      {(promoteCandidates.length > 0 || staleCandidates.length > 0) && (
+      {scope.length > 0 && (
         <Card className="p-3 flex flex-wrap gap-2 items-center bg-muted/40">
           <div className="text-sm font-medium">Bulk fixes</div>
           <div className="text-xs text-muted-foreground">
             Applies to {catFilter === "all" ? "all categories" : catFilter}
             {showInactive ? "" : ", active items only"}.
           </div>
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" onClick={prepareOptimization} disabled={loading || bulkRunning || optimizeScanning}>
+              <RefreshCw className={`h-4 w-4 mr-1 ${optimizeScanning || bulkRunning && optimizeProgress ? "animate-spin" : ""}`} />
+              {optimizeScanning ? "Checking photo sizes…" : bulkRunning && optimizeProgress ? `Optimizing ${optimizeProgress.done}/${optimizeProgress.total}` : "Optimize existing photos"}
+            </Button>
+            <AlertDialog open={optimizeDialog} onOpenChange={setOptimizeDialog}>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Optimize {optimizeCandidates.length} photo{optimizeCandidates.length === 1 ? "" : "s"}?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Estimated total size before: {formatImageBytes(optimizeCandidates.reduce((sum, photo) => sum + photo.bytes, 0))}.
+                    {" "}Photos will be processed one at a time. Old files stay in place; photos that cannot be made smaller will be skipped.
+                    {optimizeScanSkipped > 0 && ` ${optimizeScanSkipped} photos could not be checked and will be skipped.`}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={bulkOptimize} disabled={!optimizeCandidates.length || bulkRunning}>Optimize photos</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button size="sm" variant="default" disabled={bulkRunning || promoteCandidates.length === 0}>
+                <Button size="sm" variant="default" disabled={bulkRunning || optimizeScanning || promoteCandidates.length === 0}>
                   Promote first gallery → primary ({promoteCandidates.length})
                 </Button>
               </AlertDialogTrigger>
@@ -463,7 +618,7 @@ export default function InventoryImageHealth() {
             </AlertDialog>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button size="sm" variant="outline" disabled={bulkRunning || staleCandidates.length === 0}>
+                <Button size="sm" variant="outline" disabled={bulkRunning || optimizeScanning || staleCandidates.length === 0}>
                   Clear stale primaries ({staleCandidates.length})
                 </Button>
               </AlertDialogTrigger>

@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Trash2, Upload, Star, Plus } from "lucide-react";
 import { format, parseISO } from "date-fns";
+import { optimizeImage, formatImageBytes } from "@/lib/imageOptimize";
 
 const CATS = ["water-slides","bounce-slide-combos","interactive-games","bounce-houses","obstacle-courses","concessions","tables-chairs","tents"];
 
@@ -93,13 +94,15 @@ export default function InventoryDetail() {
 
   async function uploadImage(file: File) {
     if (!id || isNew) { toast({ title: "Save the item first", variant: "destructive" }); return; }
-    const path = `${id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-    const { error } = await supabase.storage.from("inventory-images").upload(path, file, { contentType: file.type });
+    const optimized = await optimizeImage(file);
+    const path = `${id}/${Date.now()}-${optimized.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    const { error } = await supabase.storage.from("inventory-images").upload(path, optimized, { contentType: optimized.type, cacheControl: "31536000" });
     if (error) { toast({ title: "Upload failed", description: error.message, variant: "destructive" }); return; }
     const { data: { publicUrl } } = supabase.storage.from("inventory-images").getPublicUrl(path);
     const isFirst = images.length === 0;
     await (supabase.from("inventory_images") as any).insert({ item_id: id, url: publicUrl, storage_path: path, is_primary: isFirst, sort_order: images.length * 10 });
     if (isFirst) await (supabase.from("inventory_items") as any).update({ primary_image_url: publicUrl }).eq("id", id);
+    toast({ title: `Uploaded (${formatImageBytes(file.size)} to ${formatImageBytes(optimized.size)})` });
     load();
   }
 

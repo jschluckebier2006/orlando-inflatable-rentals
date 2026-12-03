@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add and verify browser photo compression for new uploads and a confirmation-only admin bulk optimizer (no data changes).
+
 - [x] Backfill reconstructed audit entry for Megan Pahl's pre-trigger deletion
 - [x] Add admin-only permanent purge path for paid bookings (RPC + guard bypass scoped to one booking)
 - [x] Add "Permanently delete" dialog in admin bookings (typed confirm + reason, Stripe charge note)
