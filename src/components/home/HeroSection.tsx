@@ -73,7 +73,7 @@ export function HeroSection() {
             {/* CTA Buttons */}
             <div className="flex flex-col items-center justify-center gap-3 w-full sm:max-w-sm sm:mx-auto animate-fade-in" style={{ animationDelay: "0.4s" }}>
               <button
-                onClick={() => navigate("/water-slide-rentals")}
+                onClick={() => navigate("/rentals")}
                 className="w-full rounded-full p-1 btn-bounce transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400/60"
                 style={{ background: "#FFBF00" }}
               >
@@ -85,13 +85,13 @@ export function HeroSection() {
                     className="relative z-10 uppercase tracking-widest font-bold text-white"
                     style={{ fontSize: "11px", textShadow: "0 1px 3px rgba(0,0,0,0.55)" }}
                   >
-                    ☀️ This Summer's #1 Choice
+                    ⭐ Orlando's 5-Star Rated Rentals
                   </span>
                   <span
                     className="relative z-10 font-black text-white leading-tight text-lg"
                     style={{ textShadow: "0 2px 6px rgba(0,0,0,0.55)" }}
                   >
-                    Cool Off This Summer — Orlando Water Slide Rentals →
+                    Browse Bounce Houses, Slides & Tents →
                   </span>
                 </div>
               </button>

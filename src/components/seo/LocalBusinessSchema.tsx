@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { SCHEMA_AREA_SERVED, getCityDelivery, feeDeliveryLine } from "@/data/serviceAreas";
+import { getSettings, subscribeAppSettings } from "@/lib/appSettings";
 
 interface LocalBusinessSchemaProps {
   pageName?: string;
@@ -10,6 +12,14 @@ interface LocalBusinessSchemaProps {
 
 export function LocalBusinessSchema({ pageName, pageDescription, cityName, citySlug }: LocalBusinessSchemaProps) {
   const baseUrl = "https://orlandoinflatables.com";
+
+  // Review count comes from the admin setting, same source the homepage badge uses.
+  const [settingReviewsCount, setSettingReviewsCount] = useState(getSettings().googleReviewsCount);
+  useEffect(() => {
+    const unsub = subscribeAppSettings(() => setSettingReviewsCount(getSettings().googleReviewsCount));
+    return () => { unsub(); };
+  }, []);
+  const reviewCount = Number(settingReviewsCount) > 0 ? String(settingReviewsCount) : "89";
   
   // City-specific canonical URL
   const cityUrl = citySlug 
@@ -151,7 +161,7 @@ export function LocalBusinessSchema({ pageName, pageDescription, cityName, cityS
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "5.0",
-      reviewCount: "89",
+      reviewCount,
       bestRating: "5",
       worstRating: "1"
     },
