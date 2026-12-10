@@ -39,7 +39,7 @@ export default function Rentals() {
                 <Card className="h-full card-hover border-2 border-transparent hover:border-primary/20 overflow-hidden">
                   {cat.image && (
                     <div className="aspect-[16/9] overflow-hidden">
-                      <img 
+                      <img width={1600} height={900} 
                         src={cat.image} 
                         alt={cat.name} 
                         loading="lazy"

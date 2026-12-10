@@ -553,7 +553,7 @@ const GraduationEvents = () => {
                 </p>
               </div>
               <div className="relative">
-                <img 
+                <img width={1600} height={897} 
                   src={waterSlideBoy} 
                   alt="Graduation party water slide fun in East Orlando" 
                   className="rounded-2xl shadow-2xl w-full h-auto object-cover"
@@ -574,7 +574,7 @@ const GraduationEvents = () => {
           <div className="max-w-5xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-10 items-center">
               <div className="order-2 lg:order-1">
-                <img 
+                <img width={1600} height={915} 
                   src={girlsJumping} 
                   alt="Teens enjoying backyard graduation party inflatables in East Orlando" 
                   className="rounded-2xl shadow-2xl w-full h-auto object-cover"

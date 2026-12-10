@@ -51,7 +51,7 @@ export function ProductDetailModal({ product, open, onOpenChange }: ProductDetai
         </VisuallyHidden>
         <div className="p-5">
           <div className="aspect-square overflow-hidden rounded-lg bg-muted/30">
-            <img
+            <img width={800} height={800}
               src={gallery[activeImage] ?? product.image}
               alt={product.name}
               className="w-full h-full object-contain"
@@ -71,7 +71,7 @@ export function ProductDetailModal({ product, open, onOpenChange }: ProductDetai
                     i === activeImage ? "border-primary ring-1 ring-primary" : "border-border"
                   )}
                 >
-                  <img src={src} alt="" className="w-full h-full object-contain" loading="lazy" />
+                  <img width={160} height={160} src={src} alt="" className="w-full h-full object-contain" loading="lazy" />
                 </button>
               ))}
             </div>

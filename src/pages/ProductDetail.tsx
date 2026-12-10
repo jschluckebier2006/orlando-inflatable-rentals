@@ -131,7 +131,7 @@ export default function ProductDetail() {
                 {images.map((src, i) => (
                   <CarouselItem key={src}>
                     <div className="aspect-[4/3] max-h-[60vh] md:max-h-none w-full rounded-lg bg-muted/30 flex items-center justify-center overflow-hidden">
-                      <img
+                      <img width={800} height={600}
                         src={src}
                         alt={`${product.name} – photo ${i + 1}`}
                         loading={i === 0 ? "eager" : "lazy"}
@@ -163,7 +163,7 @@ export default function ProductDetail() {
                     aria-current={i === current}
                     className={`h-16 w-16 shrink-0 overflow-hidden rounded-md border-2 bg-muted/30 ${i === current ? "border-primary" : "border-transparent"}`}
                   >
-                    <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    <img width={160} height={160} src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>

@@ -78,7 +78,7 @@ export function BlogPostLayout({
 
       {/* Hero Image */}
       <div className="relative h-64 md:h-96 overflow-hidden">
-        <img 
+        <img width={1600} height={900} 
           src={heroImage} 
           alt={title}
           className="w-full h-full object-cover"

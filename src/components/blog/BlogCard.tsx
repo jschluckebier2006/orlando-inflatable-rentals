@@ -14,7 +14,7 @@ export function BlogCard({ title, excerpt, slug, image, category }: BlogCardProp
     <Link to={`/blog/${slug}`}>
       <Card className="overflow-hidden h-full hover:shadow-lg transition-shadow duration-300 group">
         <div className="aspect-video overflow-hidden bg-muted">
-          <img 
+          <img width={1600} height={900} 
             src={image} 
             alt={title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

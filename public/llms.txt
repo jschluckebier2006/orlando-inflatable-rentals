@@ -1,43 +1,90 @@
 # Orlando Inflatable Rentals
 
-> Orlando-area party and event rental company specializing in bounce houses, water slides, combo units, obstacle courses, interactive games, concessions, tables, and chairs. Online booking with delivery across East Orlando and surrounding communities.
+> Orlando Inflatables is an East Orlando party and event rental company offering bounce houses, water slides, bounce and slide combos, obstacle courses, interactive games, concessions, tables and chairs, and 20x20 frame tents, delivered and set up for birthdays, schools, churches, corporate events and graduation parties.
+
+Phone (call or text): (407) 497-1840. Service-area business delivering across East Orlando, Orlando, Orange County and surrounding communities; outlying areas can call or text to check availability.
+
+How booking works: choose rentals and add them to the cart, pick your event date and a delivery/pickup time window, enter your event ZIP code and contact details, then secure the date with a small online deposit and pay the balance by card or cash on delivery. Delivery is set by the event ZIP. If a ZIP can't be booked online, call or text, or send a delivery request through the site. Tent rentals are booked by phone or text.
 
 ## Pages
 
 - [Home](/): Browse inflatable rentals and start a booking.
-- [Rentals](/rentals): Full catalog of bounce houses, water slides, combos, obstacle courses, interactive games, concessions, tables, and chairs.
-- [Water Slide Rentals](/water-slide-rentals): Water slides and slip-n-slides for summer events.
-- [Bounce House with Slide Combo Rentals](/bounce-slide-combo-rentals): Bounce house + slide combination units.
-- [Obstacle Course Rentals](/obstacle-course-rentals): Inflatable obstacle courses for competitive fun.
-- [Interactive Game Rentals](/interactive-game-rentals): Carnival-style and sports interactive games.
-- [Bounce House Rentals](/bounce-house-rentals): Classic bounce houses in multiple themes.
-- [Concession Rentals](/concession-rentals): Sno-cone, popcorn, and cotton candy machines.
-- [Table & Chair Rentals](/table-chair-rentals): Folding tables and chairs for parties.
-- [Delivery Area](/delivery-area): Delivery coverage map and local communities served.
-- [Events](/events): Inflatable rentals for birthdays, school events, church events, corporate events, and graduation parties.
-- [Contact](/contact): Contact form, phone number, and business hours.
-- [Blog](/blog): Articles about party planning, bounce house themes, pricing, and local Orlando venues.
+- [Water Slide & Bounce House Rentals Orlando](/water-slide-and-bounce-house-rentals-orlando): Overview of water slide and bounce house rentals in Orlando.
+- [Rentals](/rentals): Full catalog of all rental categories.
+- [Delivery Area](/delivery-area): Communities and ZIP areas served.
+- [Events](/events): Rentals by event type.
+- [FAQ](/faq): Common questions about booking, delivery, setup and weather.
+- [Contact](/contact): Contact form and phone number.
+- [Blog](/blog): Party planning articles.
+- [Cancellation Policy](/cancellation-policy): Cancellation and rescheduling policy.
+- [Terms of Service](/terms-of-service): Rental terms.
 - [Privacy Policy](/privacy-policy): Privacy policy and data practices.
+
+## Categories
+
+- [Bounce House Rentals](/bounce-house-rentals): Classic bounce houses in multiple themes.
+- [Bounce House & Slide Combo Rentals](/bounce-slide-combo-rentals): Bounce house and slide combination units.
+- [Water Slide Rentals](/water-slide-rentals): Wet and dry inflatable water slides.
+- [Obstacle Course Rentals](/obstacle-course-rentals): Inflatable obstacle courses.
+- [Interactive Game Rentals](/interactive-game-rentals): Sports and carnival-style interactive games.
+- [Concession Rentals](/concession-rentals): Popcorn, cotton candy, snow cone and bubble machines.
+- [Table & Chair Rentals](/table-chair-rentals): Folding tables, chairs and kids picnic tables.
+- [Tent Rentals](/tent-rentals): 20x20 high peak frame tent, booked by phone or text.
 
 ## Delivery Areas
 
-- [Alafaya Delivery](/water-slide-and-bounce-house-rental-alafaya): Delivery coverage for Alafaya, FL.
-- [Avalon Park Delivery](/water-slide-and-bounce-house-rental-avalon-park): Delivery coverage for Avalon Park, FL.
+- [Alafaya Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-alafaya): Delivery and rentals in Alafaya, FL.
+- [Avalon Park Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-avalon-park): Delivery and rentals in Avalon Park, FL.
+- [Azalea Park Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-azalea-park): Delivery and rentals in Azalea Park, FL.
+- [Bithlo Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-bithlo): Delivery and rentals in Bithlo, FL.
+- [Christmas Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-christmas): Delivery and rentals in Christmas, FL.
+- [Chuluota Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-chuluota): Delivery and rentals in Chuluota, FL.
+- [Eastwood Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-eastwood): Delivery and rentals in Eastwood, FL.
+- [Stoneybrook Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-stoneybrook): Delivery and rentals in Stoneybrook, FL.
+- [Waterford Lakes Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-waterford-lakes): Delivery and rentals in Waterford Lakes, FL.
+- [Wedgefield Bounce House & Water Slide Rentals](/water-slide-and-bounce-house-rental-wedgefield): Delivery and rentals in Wedgefield, FL.
 
 ## City Service Pages
 
 - [Bounce House Rentals Alafaya](/bounce-house-rentals-alafaya): Bounce house rentals delivered to Alafaya.
 - [Water Slide Rentals Alafaya](/water-slide-rentals-alafaya): Water slide rentals delivered to Alafaya.
+- [Bounce House Rentals Avalon Park](/bounce-house-rentals-avalon-park): Bounce house rentals delivered to Avalon Park.
+- [Water Slide Rentals Avalon Park](/water-slide-rentals-avalon-park): Water slide rentals delivered to Avalon Park.
+- [Bounce House Rentals Azalea Park](/bounce-house-rentals-azalea-park): Bounce house rentals delivered to Azalea Park.
+- [Water Slide Rentals Azalea Park](/water-slide-rentals-azalea-park): Water slide rentals delivered to Azalea Park.
+- [Bounce House Rentals Bithlo](/bounce-house-rentals-bithlo): Bounce house rentals delivered to Bithlo.
+- [Water Slide Rentals Bithlo](/water-slide-rentals-bithlo): Water slide rentals delivered to Bithlo.
+- [Bounce House Rentals Christmas](/bounce-house-rentals-christmas): Bounce house rentals delivered to Christmas.
+- [Water Slide Rentals Christmas](/water-slide-rentals-christmas): Water slide rentals delivered to Christmas.
+- [Bounce House Rentals Chuluota](/bounce-house-rentals-chuluota): Bounce house rentals delivered to Chuluota.
+- [Water Slide Rentals Chuluota](/water-slide-rentals-chuluota): Water slide rentals delivered to Chuluota.
+- [Bounce House Rentals Eastwood](/bounce-house-rentals-eastwood): Bounce house rentals delivered to Eastwood.
+- [Water Slide Rentals Eastwood](/water-slide-rentals-eastwood): Water slide rentals delivered to Eastwood.
+- [Bounce House Rentals Stoneybrook](/bounce-house-rentals-stoneybrook): Bounce house rentals delivered to Stoneybrook.
+- [Water Slide Rentals Stoneybrook](/water-slide-rentals-stoneybrook): Water slide rentals delivered to Stoneybrook.
+- [Bounce House Rentals Waterford Lakes](/bounce-house-rentals-waterford-lakes): Bounce house rentals delivered to Waterford Lakes.
+- [Water Slide Rentals Waterford Lakes](/water-slide-rentals-waterford-lakes): Water slide rentals delivered to Waterford Lakes.
+- [Bounce House Rentals Wedgefield](/bounce-house-rentals-wedgefield): Bounce house rentals delivered to Wedgefield.
+- [Water Slide Rentals Wedgefield](/water-slide-rentals-wedgefield): Water slide rentals delivered to Wedgefield.
 
 ## Events
 
 - [Birthday Party Rentals](/events/birthday-party-inflatable-rentals-in-orlando): Inflatables for Orlando birthday parties.
-- [School Event Rentals](/events/school-event-inflatable-rentals-in-orlando): Inflatables for school field days and festivals.
+- [School Event Rentals](/events/school-event-inflatable-rentals-in-orlando): Field days, carnivals and school festivals.
+- [Church Event Rentals](/events/church-event-inflatable-rentals-in-orlando): VBS, church festivals and fellowship events.
+- [Corporate Event Rentals](/events/corporate-event-inflatable-rentals-in-orlando): Company picnics and team-building events.
+- [Graduation Party Rentals](/events/graduation-party-water-slide-rentals-in-orlando): Water slides and inflatables for graduation parties.
 
 ## Blog
 
-- [Bounce House Rental Pricing Orlando 2025](/blog/bounce-house-rental-pricing-orlando-2025): Current pricing guide for Orlando bounce house rentals.
-- [Orlando Birthday Party Venues Guide](/blog/orlando-birthday-party-venues-guide): Guide to Orlando birthday party venues with inflatable rentals.
+- [Bounce House Rental Prices in Orlando, FL (2025 Guide)](/blog/bounce-house-rental-pricing-orlando-2025): What affects bounce house rental costs in Orlando.
+- [Corporate Team Building with Inflatables](/blog/corporate-team-building-with-inflatables): Using inflatables for corporate team events.
+- [Orlando Toddler Party Safety: Bounce House Rules](/blog/toddler-party-safety-bounce-house-rules): Safety rules for toddler parties.
+- [Top 3 Bounce House Themes in Orlando](/blog/top-3-bounce-house-themes-orlando): Popular bounce house themes for kids' birthdays.
+- [Elevate Your Celebration with a Bounce House Rental](/blog/elevate-celebration-bounce-house-rental): Why a bounce house lifts any party.
+- [Top Inflatable Bounce House Rentals Near Me](/blog/bounce-house-rentals-near-me): Choosing a local bounce house rental.
+- [The Founding of Christmas, Florida](/blog/founding-of-christmas-florida): Local history of Christmas, FL.
+- [Orlando Birthday Party Venues Guide](/blog/orlando-birthday-party-venues-guide): Orlando venues that allow bounce houses and water slides.
 
 ## Rental units
 

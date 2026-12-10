@@ -54,7 +54,7 @@ export function EventTypesSection() {
             <Link key={event.name} to={event.href}>
               <Card className="h-full overflow-hidden card-hover group">
                 <div className="relative aspect-square overflow-hidden">
-                  <img
+                  <img width={800} height={800}
                     src={event.image}
                     alt={event.name}
                     loading="lazy"

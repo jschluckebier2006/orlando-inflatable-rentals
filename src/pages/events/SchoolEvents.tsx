@@ -507,7 +507,7 @@ const SchoolEvents = () => {
                 </p>
               </div>
               <div className="relative">
-                <img 
+                <img width={1600} height={1205} 
                   src={kidsGroupSlide} 
                   alt="Students enjoying inflatable slide at East Orlando school event" 
                   className="rounded-2xl shadow-2xl w-full h-auto object-cover"
@@ -528,7 +528,7 @@ const SchoolEvents = () => {
           <div className="max-w-5xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-10 items-center">
               <div className="order-2 lg:order-1">
-                <img 
+                <img width={1600} height={1005} 
                   src={kidsSmilingBounce} 
                   alt="Kids enjoying field day inflatables at East Orlando school" 
                   className="rounded-2xl shadow-2xl w-full h-auto object-cover"

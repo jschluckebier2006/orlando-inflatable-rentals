@@ -61,7 +61,7 @@ export function EventCategoriesGrid() {
             <Link key={category.name} to={category.href} className="group">
               <Card className="h-full overflow-hidden border-2 border-transparent hover:border-primary/30 transition-all duration-300 hover:shadow-lg">
                 <div className="aspect-[4/3] overflow-hidden bg-muted/30">
-                  <img
+                  <img width={800} height={600}
                     src={category.image}
                     alt={category.name}
                     loading="lazy"

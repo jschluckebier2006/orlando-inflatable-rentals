@@ -64,7 +64,7 @@ export function CategoryCarousel({
                 <Link to={categoryLink}>
                   <Card className="h-full overflow-hidden card-hover group">
                     <div className="relative aspect-[4/3] overflow-hidden bg-muted/30">
-                      <img
+                      <img width={800} height={600}
                         src={item.image}
                         alt={item.name}
                         className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110"

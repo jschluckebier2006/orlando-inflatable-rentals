@@ -87,7 +87,7 @@ export function Header() {
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <Link to="/" className="flex items-center" onClick={handleHomeClick}>
-              <img 
+              <img width={288} height={175} 
                 src={logo} 
                 alt="Orlando Inflatables - Bounce House & Water Slide Rentals" 
                 className="h-12 md:h-14 w-auto"

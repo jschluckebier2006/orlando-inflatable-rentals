@@ -65,7 +65,7 @@ export function RelatedBlogPosts({ eventType }: RelatedBlogPostsProps) {
             <Link key={post.slug} to={`/blog/${post.slug}`} className="group">
               <Card className="h-full overflow-hidden border-2 border-transparent hover:border-primary/30 transition-all duration-300 hover:shadow-lg">
                 <div className="aspect-[16/9] overflow-hidden">
-                  <img
+                  <img width={1600} height={900}
                     src={post.image}
                     alt={post.title}
                     loading="lazy"

@@ -571,7 +571,7 @@ const CorporateEvents = () => {
                 </p>
               </div>
               <div className="relative">
-                <img 
+                <img width={1600} height={1067} 
                   src={slideTunnel} 
                   alt="Professional inflatable setup for East Orlando corporate event" 
                   className="rounded-2xl shadow-2xl w-full h-auto object-cover"
@@ -592,7 +592,7 @@ const CorporateEvents = () => {
           <div className="max-w-5xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-10 items-center">
               <div className="order-2 lg:order-1">
-                <img 
+                <img width={1600} height={1205} 
                   src={kidsGroupSlide} 
                   alt="Team enjoying corporate event inflatables in East Orlando" 
                   className="rounded-2xl shadow-2xl w-full h-auto object-cover"

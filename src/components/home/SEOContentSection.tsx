@@ -55,7 +55,7 @@ export function SEOContentSection() {
 
             {/* Content Break Image 1 */}
             <div className="my-8 rounded-xl overflow-hidden shadow-lg">
-              <img 
+              <img width={1600} height={1192} 
                 src={waterSlideFun} 
                 alt="Kids enjoying a water slide rental in Orlando" 
                 className="w-full h-64 md:h-80 object-cover"
@@ -94,7 +94,7 @@ export function SEOContentSection() {
 
             {/* Content Break Image 2 */}
             <div className="my-8 rounded-xl overflow-hidden shadow-lg">
-              <img 
+              <img width={1600} height={1067} 
                 src={kidsBouncingGroup} 
                 alt="Group of kids having fun in a bounce house rental" 
                 className="w-full h-64 md:h-80 object-cover"
@@ -159,7 +159,7 @@ export function SEOContentSection() {
 
             {/* Content Break Image 3 */}
             <div className="my-8 rounded-xl overflow-hidden shadow-lg">
-              <img 
+              <img width={1600} height={1068} 
                 src={kidsSlide} 
                 alt="Kids sliding down an inflatable slide at a party" 
                 className="w-full h-64 md:h-80 object-cover"

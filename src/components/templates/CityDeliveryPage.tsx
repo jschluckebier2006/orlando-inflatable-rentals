@@ -173,7 +173,7 @@ export function CityDeliveryPage({
                   <Card className="h-full card-hover overflow-hidden">
                     {service.image && (
                       <div className="aspect-[16/9] overflow-hidden">
-                        <img 
+                        <img width={1600} height={900} 
                           src={service.image} 
                           alt={service.name} 
                           loading="lazy"

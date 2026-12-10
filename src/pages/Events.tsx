@@ -33,7 +33,7 @@ export default function Events() {
               <Link key={event.name} to={event.href}>
                 <Card className="h-full overflow-hidden card-hover group">
                   <div className="relative aspect-[4/3] overflow-hidden">
-                    <img src={event.image} alt={event.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <img width={800} height={600} src={event.image} alt={event.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-4 flex items-center gap-2 text-white">
                       <event.icon className="h-5 w-5" />
