@@ -29,7 +29,13 @@ export function SEOHead({
   const siteName = "Orlando Inflatables";
   const baseUrl = "https://orlandoinflatables.com";
   const fullTitle = exactTitle || title.includes(siteName) ? title : `${title} | ${siteName}`;
-  const canonicalUrl = `${baseUrl}${canonical}`;
+
+  // One canonical form for every page: lowercase path, no query string or hash,
+  // no trailing slash except the homepage, which stays "https://orlandoinflatables.com/".
+  const rawPath = (canonical.replace(/^https?:\/\/[^/]+/i, "").split(/[?#]/)[0] ?? "").toLowerCase();
+  const pathOnly = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+  const trimmedPath = pathOnly.length > 1 ? pathOnly.replace(/\/+$/, "") : "/";
+  const canonicalUrl = `${baseUrl}${trimmedPath}`;
   
   // Default OG image - use a real image from assets
   const defaultOgImage = "/og-image.jpg";

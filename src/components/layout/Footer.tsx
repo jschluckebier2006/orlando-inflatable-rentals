@@ -20,6 +20,7 @@ const quickLinks = [
   { name: "Contact Us", href: "/contact" },
   { name: "FAQ", href: "/faq" },
   { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Accessibility", href: "/accessibility" },
   { name: "Cancellation Policy", href: "/cancellation-policy" },
   { name: "Terms of Service", href: "/terms-of-service" },
 ];

@@ -49,14 +49,14 @@ export function WeekendPromoBar() {
         <a
           href={PROMO_TEL}
           onClick={() => trackEvent("promo_bar_call", { promo_name: PROMO_NAME })}
-          className="inline-flex items-center gap-1 rounded-full bg-secondary text-secondary-foreground px-3 py-1 font-semibold min-h-[32px] hover:opacity-90"
+          className="inline-flex items-center gap-1 rounded-full bg-secondary text-secondary-foreground px-3 py-1 font-semibold min-h-[44px] min-w-[44px] hover:opacity-90"
         >
           <Phone className="h-3.5 w-3.5" />Call
         </a>
         <a
           href={PROMO_SMS}
           onClick={() => trackEvent("promo_bar_text", { promo_name: PROMO_NAME })}
-          className="inline-flex items-center gap-1 rounded-full border border-primary-foreground/60 px-3 py-1 font-semibold min-h-[32px] hover:bg-primary-foreground/10"
+          className="inline-flex items-center gap-1 rounded-full border border-primary-foreground/60 px-3 py-1 font-semibold min-h-[44px] min-w-[44px] hover:bg-primary-foreground/10"
         >
           <MessageSquare className="h-3.5 w-3.5" />Text
         </a>
@@ -64,7 +64,7 @@ export function WeekendPromoBar() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss promotion"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-primary-foreground/10"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary-foreground/10"
         >
           <X className="h-4 w-4" />
         </button>

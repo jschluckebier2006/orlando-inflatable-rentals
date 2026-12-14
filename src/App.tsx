@@ -67,6 +67,7 @@ const ChurchEvents = lazy(() => import("./pages/events/ChurchEvents"));
 const CorporateEvents = lazy(() => import("./pages/events/CorporateEvents"));
 const GraduationEvents = lazy(() => import("./pages/events/GraduationEvents"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const AccessibilityStatement = lazy(() => import("./pages/AccessibilityStatement"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const CancellationPolicy = lazy(() => import("./pages/CancellationPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
@@ -168,6 +169,7 @@ const App = () => {
               <Route path="/events/corporate-event-inflatable-rentals-in-orlando" element={<CorporateEvents />} />
               <Route path="/events/graduation-party-water-slide-rentals-in-orlando" element={<GraduationEvents />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/accessibility" element={<AccessibilityStatement />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/cancellation-policy" element={<CancellationPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
