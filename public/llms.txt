@@ -100,7 +100,6 @@ How booking works: choose rentals and add them to the cart, pick your event date
 - [24 Firestorm Falls Water Slide](/rentals/24-firestorm-falls-water-slide): Photos, size, price and booking for this unit.
 - [25 Reggae Rush Water Slide](/rentals/25-reggae-rush-water-slide): Photos, size, price and booking for this unit.
 - [27 Insane Hurricane Water Slide](/rentals/27-insane-hurricane-water-slide): Photos, size, price and booking for this unit.
-- [4 In 1 Aqua Palms Combo](/rentals/4-in-1-aqua-palms-combo): Photos, size, price and booking for this unit.
 - [7 In 1 Green Gush Combo](/rentals/7-in-1-green-gush-combo): Photos, size, price and booking for this unit.
 - [7 In 1 Marble Combo](/rentals/7-in-1-marble-combo): Photos, size, price and booking for this unit.
 - [7 In 1 Mystic Castle Combo](/rentals/7-in-1-mystic-castle-combo): Photos, size, price and booking for this unit.
