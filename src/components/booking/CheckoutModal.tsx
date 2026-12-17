@@ -27,6 +27,7 @@ import { lookupZone } from "@/lib/appSettings";
 import { deliveryFeeForZone, isZoneBookableOnline } from "@/data/deliveryZones";
 import { trackEvent } from "@/lib/analytics";
 import { WeekendDealNote } from "@/components/promo/WeekendDealNote";
+import { TaxExemptNote } from "./TaxExemptNote";
 
 const EVENT_TYPES = [
   "Birthday Party", "School Event", "Church Event",
@@ -558,6 +559,7 @@ export function CheckoutModal() {
                       Paying by card? Card price is {formatPct(getOnlineCheckoutFeeRate())} more.
                       Choose cash on delivery on the next step to keep the cash discount.
                     </p>
+                    <TaxExemptNote />
                   </div>
                 </div>
               );

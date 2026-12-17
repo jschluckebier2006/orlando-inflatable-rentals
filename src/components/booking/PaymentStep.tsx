@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getStripe, resolveStripeEnvironment } from "@/lib/stripe";
 import { cn } from "@/lib/utils";
 import { cardAndCashTotals, computeBreakdown, DEPOSIT_CHARGE, salesTaxLabel, type PaymentMethodChoice } from "@/lib/pricing";
+import { TaxExemptNote } from "./TaxExemptNote";
 
 const ORDER_MINIMUM = 100;
 
@@ -188,6 +189,7 @@ export function PaymentStep({
           </div>
         </div>
         <p className="text-xs text-muted-foreground mt-1">A $5.45 non-refundable deposit is due today to secure your date. Choose how you'd like to handle the remaining balance below.</p>
+        <TaxExemptNote />
       </div>
 
       <div className="rounded-md border border-border p-3 space-y-2">

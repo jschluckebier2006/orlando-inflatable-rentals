@@ -8,6 +8,7 @@ import {
 } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import { WeekendDealNote } from "@/components/promo/WeekendDealNote";
+import { TaxExemptNote } from "@/components/booking/TaxExemptNote";
 
 const ORDER: DurationType[] = ["7hour", "overnight", "weekend"];
 const ORDER_MINIMUM = 100;
@@ -125,6 +126,7 @@ export function CartDrawer() {
             <p className="text-xs text-muted-foreground">
               Paying by card? Card price is {formatPct(getOnlineCheckoutFeeRate())} more. Secure your date with a $5 deposit.
             </p>
+            <TaxExemptNote />
             {total < ORDER_MINIMUM && (
               <p className="text-sm font-medium text-destructive text-center">
                 Order minimum is ${ORDER_MINIMUM}. Please add ${(ORDER_MINIMUM - total).toFixed(2)} more to continue.
