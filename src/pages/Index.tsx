@@ -57,9 +57,9 @@ const Index = () => {
         canonical: "/water-slide-and-bounce-house-rentals-orlando",
       }
     : {
-        title: "Orlando Inflatable Rentals | Bounce Houses & Water Slides",
+        title: "Bounce House & Inflatable Rentals Orlando | Orlando Inflatables",
         description:
-          "Orlando bounce house & water slide rentals for birthdays, schools & churches. 5-star rated, fully insured, setup & pickup included. Call (407) 497-1840.",
+          "Orlando bounce house, water slide & inflatable rentals for birthdays, schools & churches. 5-star rated, insured, free delivery & setup. Call (407) 497-1840.",
         canonical: "/",
       };
 

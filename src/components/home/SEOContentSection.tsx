@@ -14,11 +14,11 @@ export function SEOContentSection() {
         <div className="max-w-4xl mx-auto">
           {/* H2: Main Title */}
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
-            Water Slide Rentals Orlando That Turn Any Event Into a Showstopper
+            Bounce House & Inflatable Rentals in Orlando for Any Event
           </h2>
           
           <p className="text-muted-foreground leading-relaxed mb-6 text-lg">
-            If you're searching for water slide rentals in Orlando, you're in the right place. Orlando Inflatables has been helping families, schools, churches, and organizations throw unforgettable events for over 15 years. From backyard birthday parties to large-scale festivals, we provide clean, safe, and exciting inflatable rentals that make any celebration better.
+            If you're searching for bounce house, water slide, or inflatable rentals in Orlando, you're in the right place. Orlando Inflatables has been helping families, schools, churches, and organizations throw unforgettable events for over 15 years. From backyard birthday parties to large-scale festivals, we provide clean, safe, and exciting inflatable rentals that make any celebration better.
           </p>
           
           <p className="text-muted-foreground leading-relaxed mb-6">
@@ -324,7 +324,7 @@ export function SEOContentSection() {
 
             {/* H2: Reserve Your Rental */}
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Reserve Your Water Slide Rental in Orlando Today
+              Reserve Your Bounce House or Inflatable Rental in Orlando Today
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               If you're searching for water slide rentals Orlando families trust, Orlando Inflatables is ready to help you create an unforgettable event. From massive water slides to bounce houses, obstacle courses, concessions, and more, we make party planning easier and way more fun.
