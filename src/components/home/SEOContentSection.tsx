@@ -338,15 +338,16 @@ export function SEOContentSection() {
           <Button
             variant="outline"
             onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
             className="mt-6 flex items-center gap-2"
           >
             {expanded ? (
               <>
-                See Less <ChevronUp className="h-4 w-4" />
+                Show less <ChevronUp className="h-4 w-4" />
               </>
             ) : (
               <>
-                See More <ChevronDown className="h-4 w-4" />
+                Read more about our rentals <ChevronDown className="h-4 w-4" />
               </>
             )}
           </Button>

@@ -797,7 +797,7 @@ const CorporateEvents = () => {
                     ) : (
                       <>
                         <ChevronDown className="h-4 w-4" />
-                        See More FAQs
+                        See all corporate event FAQs
                       </>
                     )}
                   </Button>
@@ -889,7 +889,7 @@ const CorporateEvents = () => {
                     ) : (
                       <>
                         <ChevronDown className="h-4 w-4" />
-                        See More Options
+                        See more corporate event rentals
                       </>
                     )}
                   </Button>

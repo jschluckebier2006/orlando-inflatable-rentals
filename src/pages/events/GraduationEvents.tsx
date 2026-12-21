@@ -743,7 +743,7 @@ const GraduationEvents = () => {
                     ) : (
                       <>
                         <ChevronDown className="h-4 w-4" />
-                        See More FAQs
+                        See all graduation party FAQs
                       </>
                     )}
                   </Button>
@@ -835,7 +835,7 @@ const GraduationEvents = () => {
                     ) : (
                       <>
                         <ChevronDown className="h-4 w-4" />
-                        See More Options
+                        See more graduation party rentals
                       </>
                     )}
                   </Button>

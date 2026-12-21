@@ -695,7 +695,7 @@ const ChurchEvents = () => {
                     ) : (
                       <>
                         <ChevronDown className="h-4 w-4" />
-                        See More FAQs
+                        See all church event FAQs
                       </>
                     )}
                   </Button>
@@ -787,7 +787,7 @@ const ChurchEvents = () => {
                     ) : (
                       <>
                         <ChevronDown className="h-4 w-4" />
-                        See More Options
+                        See more church event rentals
                       </>
                     )}
                   </Button>

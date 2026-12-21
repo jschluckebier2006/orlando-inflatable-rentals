@@ -38,6 +38,44 @@ export function LocalBusinessSchema({ pageName, pageDescription, cityName, cityS
     ? `Orlando Inflatables provides professional bounce house and water slide rentals in ${cityName}, Florida. Serving ${cityName} with clean, safe party inflatables for birthday parties, school events, church events, and community celebrations. ${cityDeliverySentence}`
     : pageDescription || "Orlando Inflatables is your one-stop shop for bounce house and water slide rentals in East Orlando, Orange County, and Central Florida. We offer bounce houses, water slides, obstacle courses, interactive games, concessions, and table & chair rentals for birthday parties, school events, church events, corporate events, and graduations.";
 
+  if (cityName) {
+    const cityServiceSchema = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${cityUrl}#rental-service`,
+      name: `Bounce House & Water Slide Rentals in ${cityName}`,
+      description,
+      url: cityUrl,
+      provider: {
+        "@id": `${baseUrl}/#organization`
+      },
+      areaServed: {
+        "@type": "City",
+        name: cityName,
+        containedInPlace: {
+          "@type": "AdministrativeArea",
+          name: "Orange County",
+          containedInPlace: {
+            "@type": "State",
+            name: "Florida",
+            containedInPlace: {
+              "@type": "Country",
+              name: "United States"
+            }
+          }
+        }
+      }
+    };
+
+    return (
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(cityServiceSchema)}
+        </script>
+      </Helmet>
+    );
+  }
+
   const schema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",

@@ -22,11 +22,7 @@ export function ServiceSchema({
     "description": description,
     "url": `${baseUrl}${url}`,
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Orlando Inflatables",
-      "telephone": "+1-407-497-1840",
-      "email": "orlandoinflatablesllc@gmail.com",
-      "url": baseUrl
+      "@id": `${baseUrl}/#organization`
     },
     "areaServed": {
       "@type": "City",

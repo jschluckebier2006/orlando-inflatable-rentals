@@ -30,10 +30,7 @@ export function AggregateRatingSchema({
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Orlando Inflatables",
-    "url": "https://orlandoinflatables.com",
-    "telephone": "+1-407-497-1840",
+    "@id": "https://orlandoinflatables.com/#organization",
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": ratingValue,

@@ -605,7 +605,7 @@ const BirthdayParties = () => {
                     ) : (
                       <>
                         <ChevronDown className="h-4 w-4" />
-                        See More FAQs
+                        See all birthday party FAQs
                       </>
                     )}
                   </Button>
@@ -702,7 +702,7 @@ const BirthdayParties = () => {
                         ) : (
                           <>
                             <ChevronDown className="h-4 w-4" />
-                            See More Options
+                            See more birthday party rentals
                           </>
                         )}
                       </Button>

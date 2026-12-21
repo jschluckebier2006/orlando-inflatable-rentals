@@ -26,9 +26,7 @@ export function ServiceAreaSchema({ cityName, citySlug, nearbyAreas }: ServiceAr
     name: `Bounce House & Water Slide Rentals in ${cityName}`,
     description: `Professional bounce house rentals, water slide rentals, and party inflatables in ${cityName}, Florida. ${free ? "Includes free delivery, professional setup, and pickup." : fee ? `${feeDeliveryLine(delivery.fee)} Pickup included.` : `Includes professional setup and pickup. ${callOrTextLine(cityName)}`}`,
     provider: {
-      "@type": "LocalBusiness",
-      "@id": `${baseUrl}/#organization`,
-      name: "Orlando Inflatables"
+      "@id": `${baseUrl}/#organization`
     },
     areaServed: {
       "@type": "City",
